@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+  <meta name="description" content="Contact David Ikekhuame - Software Engineer, Web Developer, and Business Systems Architect. Get in touch for your next project.">
+  <meta name="theme-color" content="#3b82f6">
+  <title>David Ikekhuame | Contact Me</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #3b82f6;
+      --secondary: #8b5cf6;
+      --dark: #0a0a2a;
+      --darker: #050517;
+      --light: #fafaff;
+      --gray: #64748b;
+      --gray-light: #f1f5f9;
+      --gradient: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec489a);
+      --gradient-dark: linear-gradient(135deg, #0f172a, #1e293b);
+      --shadow-sm: 0 10px 25px -5px rgba(0,0,0,0.05);
+    }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--light); color: var(--dark); line-height: 1.6; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+    .cursor, .cursor-follower { display: none; }
+    @media (min-width: 1024px) {
+      .cursor { width: 12px; height: 12px; background: var(--primary); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9999; display: block; }
+      .cursor-follower { width: 30px; height: 30px; border: 2px solid var(--primary); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9998; transition: all 0.2s ease; display: block; }
+    }
+    .progress-bar { position: fixed; top: 0; left: 0; width: 0%; height: 4px; background: var(--gradient); z-index: 10001; }
+    .navbar { position: fixed; top: 0; width: 100%; background: rgba(255,255,255,0.98); backdrop-filter: blur(20px); z-index: 1000; padding: 0.8rem 0; border-bottom: 1px solid rgba(59,130,246,0.1); transition: all 0.3s ease; }
+    .navbar.scrolled { padding: 0.5rem 0; box-shadow: var(--shadow-sm); }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 1.5rem; }
+    .nav-flex { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; }
+    .logo { font-weight: 800; font-size: 1.4rem; background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .menu-btn { display: none; background: none; border: none; font-size: 1.8rem; color: var(--dark); cursor: pointer; padding: 0.5rem; z-index: 1001; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; transition: all 0.3s ease; }
+    .nav-links a { text-decoration: none; font-weight: 600; color: var(--dark); transition: 0.3s; font-size: 0.95rem; position: relative; padding: 0.5rem 0; }
+    .nav-links a::before { content: ''; position: absolute; bottom: 0; left: 0; width: 0%; height: 2px; background: var(--gradient); transition: width 0.3s ease; }
+    .nav-links a:hover::before, .nav-links a.active::before { width: 100%; }
+    @media (max-width: 768px) {
+      .menu-btn { display: block; }
+      .nav-links { position: fixed; top: 0; right: -100%; width: 70%; max-width: 300px; height: 100vh; background: white; flex-direction: column; padding: 5rem 2rem 2rem; gap: 1.5rem; box-shadow: -5px 0 30px rgba(0,0,0,0.1); transition: right 0.3s ease; z-index: 1000; }
+      .nav-links.active { right: 0; }
+      .nav-links a { font-size: 1.1rem; padding: 0.8rem 0; display: block; }
+      .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); opacity: 0; visibility: hidden; transition: all 0.3s; z-index: 999; }
+      .overlay.active { opacity: 1; visibility: visible; }
+    }
+    .btn { display: inline-block; padding: 0.8rem 1.8rem; border-radius: 50px; text-decoration: none; font-weight: 600; transition: all 0.3s; border: none; cursor: pointer; font-size: 0.9rem; text-align: center; background: var(--gradient); color: white; }
+    .btn:active { transform: scale(0.98); }
+    .page-header { background: var(--gradient-dark); color: white; padding: 6rem 0 3rem; text-align: center; }
+    .page-header h1 { font-size: 2rem; margin-bottom: 0.8rem; }
+    .page-header p { font-size: 0.9rem; opacity: 0.9; }
+    section { padding: 3rem 0; }
+    .section-title { font-size: 1.8rem; font-weight: 800; margin-bottom: 2rem; position: relative; display: inline-block; }
+    .section-title:after { content: ''; position: absolute; bottom: -8px; left: 0; width: 50px; height: 3px; background: var(--gradient); border-radius: 4px; }
+    .contact-grid { display: flex; flex-direction: column; gap: 2rem; }
+    @media (min-width: 768px) { .contact-grid { flex-direction: row; } .contact-grid > div { flex: 1; } }
+    .contact-info { background: white; border-radius: 1rem; padding: 1.3rem; box-shadow: var(--shadow-sm); }
+    .contact-method { display: flex; align-items: center; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--gray-light); }
+    .contact-method:last-child { border-bottom: none; }
+    .contact-icon { width: 45px; height: 45px; background: var(--gradient); border-radius: 0.8rem; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem; }
+    .business-hours { background: var(--gray-light); border-radius: 0.8rem; padding: 1rem; margin-top: 1rem; text-align: center; }
+    .contact-form { background: white; border-radius: 1rem; padding: 1.3rem; box-shadow: var(--shadow-sm); }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; margin-bottom: 0.4rem; font-weight: 600; font-size: 0.85rem; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.8rem 1rem; border: 2px solid var(--gray-light); border-radius: 0.8rem; font-family: inherit; font-size: 0.9rem; background: white; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--primary); }
+    .form-group textarea { min-height: 100px; resize: vertical; }
+    .submit-btn { width: 100%; padding: 0.9rem; font-size: 1rem; }
+    .form-feedback { margin-top: 1rem; padding: 0.8rem; border-radius: 0.8rem; text-align: center; font-size: 0.85rem; display: none; }
+    .form-feedback.success { background: #10b98120; color: #065f46; border: 1px solid #10b981; display: block; }
+    .form-feedback.error { background: #ef444420; color: #991b1b; border: 1px solid #ef4444; display: block; }
+    .social-section { background: var(--gray-light); border-radius: 1rem; padding: 1.5rem; text-align: center; }
+    .social-icons { display: flex; justify-content: center; gap: 1rem; margin-top: 1rem; flex-wrap: wrap; }
+    .social-icon { width: 50px; height: 50px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary); font-size: 1.3rem; text-decoration: none; }
+    .social-icon:active { transform: scale(0.95); }
+    .faq-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    @media (min-width: 640px) { .faq-grid { grid-template-columns: repeat(2, 1fr); } }
+    .faq-item { background: white; padding: 1.2rem; border-radius: 1rem; box-shadow: var(--shadow-sm); }
+    footer { background: var(--darker); color: white; padding: 2rem 0; text-align: center; }
+    footer p { font-size: 0.75rem; }
+    @media (min-width: 768px) {
+      .container { padding: 0 2rem; }
+      .page-header h1 { font-size: 3rem; }
+      .section-title { font-size: 2.2rem; }
+      .contact-form { padding: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="progress-bar"></div>
+<div class="cursor"></div>
+<div class="cursor-follower"></div>
+
+<nav class="navbar">
+  <div class="container nav-flex">
+    <div class="logo">David Ikekhuame</div>
+    <button class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="work.html">Work</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+<div class="overlay" id="overlay"></div>
+
+<main>
+  <div class="page-header"><div class="container"><h1>Let's Connect</h1><p>Have a project in mind? I'd love to hear from you.</p></div></div>
+
+  <section><div class="container"><div class="contact-grid"><div><div class="contact-info"><h2 style="font-size: 1.5rem; margin-bottom: 1rem;">Get in Touch</h2><div class="contact-method"><div class="contact-icon"><i class="fas fa-phone-alt"></i></div><div><h3 style="font-size:0.85rem; color:var(--gray);">Phone / WhatsApp</h3><a href="tel:+2348148025886" style="font-weight:600;">+234 814 802 5886</a></div></div><div class="contact-method"><div class="contact-icon"><i class="fas fa-envelope"></i></div><div><h3 style="font-size:0.85rem; color:var(--gray);">Email</h3><a href="mailto:ikekhuamedavid@gmail.com" style="font-weight:600;">ikekhuamedavid@gmail.com</a></div></div><div class="contact-method"><div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div><div><h3 style="font-size:0.85rem; color:var(--gray);">Location</h3><p style="font-weight:600;">Lagos State, Nigeria</p></div></div><div class="business-hours"><h4><i class="far fa-clock"></i> Business Hours</h4><p><strong>Mon-Fri:</strong> 9AM - 6PM (WAT)</p><p><strong>Sat:</strong> 10AM - 2PM</p><p><strong>Sun:</strong> Closed</p></div></div><div class="contact-info" style="margin-top: 1rem;"><h3 style="margin-bottom: 0.8rem;"><i class="fas fa-cogs"></i> Services I Offer</h3><div style="display: flex; flex-wrap: wrap; gap: 0.5rem;"><span style="background:var(--gray-light); padding:0.3rem 1rem; border-radius:50px; font-size:0.7rem;">Web Development</span><span style="background:var(--gray-light); padding:0.3rem 1rem; border-radius:50px; font-size:0.7rem;">Business Systems</span><span style="background:var(--gray-light); padding:0.3rem 1rem; border-radius:50px; font-size:0.7rem;">Website Management</span><span style="background:var(--gray-light); padding:0.3rem 1rem; border-radius:50px; font-size:0.7rem;">E-commerce</span></div></div></div><div class="contact-form"><h2 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Send a Message</h2><p style="color: var(--gray); margin-bottom: 1rem;">Fill out the form and I'll respond within 24 hours.</p><form id="contactForm"><div class="form-group"><label>Full Name *</label><input type="text" name="name" id="fullName" placeholder="Enter your full name" required></div><div class="form-group"><label>Email Address *</label><input type="email" name="_replyto" id="email" placeholder="Enter your email address" required></div><div class="form-group"><label>Phone Number</label><input type="tel" name="phone" id="phone" placeholder="Optional"></div><div class="form-group"><label>Service Interested In *</label><select name="service" id="service" required><option value="">Select a service</option><option value="web-development">Web Development</option><option value="business-system">Business Integration System</option><option value="website-management">Website Management</option><option value="consultation">Consultation</option></select></div><div class="form-group"><label>Message *</label><textarea name="message" id="message" placeholder="Tell me about your project..." required></textarea></div><button type="submit" class="btn submit-btn"><i class="fas fa-paper-plane"></i> Send Message</button><div id="formFeedback" class="form-feedback"></div></form></div></div></div></section>
+
+  <section style="background: var(--gray-light);"><div class="container"><div class="social-section"><h2 style="margin-bottom: 0.5rem;">Connect With Me</h2><div class="social-icons"><a href="#" class="social-icon"><i class="fab fa-github"></i></a><a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a><a href="#" class="social-icon"><i class="fab fa-twitter"></i></a><a href="https://wa.me/2348148025886" class="social-icon"><i class="fab fa-whatsapp"></i></a></div></div></div></section>
+
+  <section><div class="container"><h2 class="section-title">FAQs</h2><div class="faq-grid"><div class="faq-item"><h4><i class="fas fa-clock"></i> Response time?</h4><p>Within 24 hours during business days.</p></div><div class="faq-item"><h4><i class="fas fa-dollar-sign"></i> Project rates?</h4><p>Based on scope. Free initial consultation.</p></div><div class="faq-item"><h4><i class="fas fa-globe"></i> Work with international clients?</h4><p>Yes, I work with clients worldwide remotely.</p></div><div class="faq-item"><h4><i class="fas fa-shield-alt"></i> Is my data secure?</h4><p>Absolutely. NDAs available for sensitive projects.</p></div></div></div></section>
+
+  <section style="background: var(--gradient-dark); color: white;"><div class="container" style="text-align: center;"><h2 style="font-size: 1.3rem; margin-bottom: 1rem;">Ready to Start Your Project?</h2><a href="#" onclick="document.getElementById('contactForm').scrollIntoView({behavior:'smooth'}); return false;" class="btn" style="background: white; color: var(--dark);">Send a Message Now <i class="fas fa-arrow-right"></i></a></div></section>
+</main>
+
+<footer><div class="container"><p>© 2025 David Ikekhuame — Software Engineering Student @ Chrisland University</p><p style="margin-top:0.5rem; font-size:0.7rem;">Managing: zicogroup.com.ng | zafikeroyalhotel.com | enabritech.com.ng</p></div></footer>
+
+<script>
+  function initScrollAnimations() {
+    const elements = document.querySelectorAll('.contact-info, .contact-form, .faq-item, .social-section');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+    elements.forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(30px)';
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(el);
+    });
+  }
+
+  function initMobileMenu() {
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    const overlay = document.getElementById('overlay');
+    if (!menuBtn) return;
+    function toggleMenu() {
+      navLinks.classList.toggle('active');
+      overlay.classList.toggle('active');
+      document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : '';
+      const icon = menuBtn.querySelector('i');
+      icon.classList.toggle('fa-bars');
+      icon.classList.toggle('fa-times');
+    }
+    menuBtn.addEventListener('click', toggleMenu);
+    overlay.addEventListener('click', toggleMenu);
+    document.querySelectorAll('.nav-links a').forEach(l => l.addEventListener('click', () => { if (navLinks.classList.contains('active')) toggleMenu(); }));
+  }
+
+  function initScrollProgress() {
+    window.addEventListener('scroll', () => {
+      const scrolled = (document.documentElement.scrollTop / (document.documentElement.scrollHeight - document.documentElement.clientHeight)) * 100;
+      const progressBar = document.querySelector('.progress-bar');
+      if (progressBar) progressBar.style.width = scrolled + '%';
+      const navbar = document.querySelector('.navbar');
+      if (window.scrollY > 50) navbar.classList.add('scrolled');
+      else navbar.classList.remove('scrolled');
+    });
+  }
+
+  function initCustomCursor() {
+    if (window.innerWidth >= 1024) {
+      const cursor = document.querySelector('.cursor');
+      const follower = document.querySelector('.cursor-follower');
+      if (cursor && follower) {
+        document.addEventListener('mousemove', (e) => {
+          cursor.style.transform = `translate(${e.clientX - 6}px, ${e.clientY - 6}px)`;
+          follower.style.transform = `translate(${e.clientX - 15}px, ${e.clientY - 15}px)`;
+        });
+        const hoverables = document.querySelectorAll('a, button, .btn');
+        hoverables.forEach(el => {
+          el.addEventListener('mouseenter', () => follower.style.transform = 'scale(1.5)');
+          el.addEventListener('mouseleave', () => follower.style.transform = 'scale(1)');
+        });
+      }
+    } else {
+      if (document.querySelector('.cursor')) document.querySelector('.cursor').style.display = 'none';
+      if (document.querySelector('.cursor-follower')) document.querySelector('.cursor-follower').style.display = 'none';
+    }
+  }
+
+  function initContactForm() {
+    const form = document.getElementById('contactForm');
+    const feedback = document.getElementById('formFeedback');
+    if (!form) return;
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const formData = new FormData(form);
+      const btn = form.querySelector('.submit-btn');
+      const original = btn.innerHTML;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+      btn.disabled = true;
+      feedback.style.display = 'none';
+      fetch('https://formspree.io/f/mbdpwjoz', {
+        method: 'POST',
+        body: formData,
+        headers: {
+          'Accept': 'application/json'
+        }
+      }).then(response => response.json()).then(data => {
+        if (data.ok) {
+          feedback.textContent = 'Thank you! You\'ll receive a reply within 24 hours.';
+          feedback.className = 'form-feedback success';
+          form.reset();
+        } else {
+          throw new Error(data.error);
+        }
+      }).catch(error => {
+        feedback.textContent = 'Something went wrong. Please email ikekhuamedavid@gmail.com directly.';
+        feedback.className = 'form-feedback error';
+      }).finally(() => {
+        btn.innerHTML = original;
+        btn.disabled = false;
+        feedback.style.display = 'block';
+      });
+    });
+  }
+
+  function initActiveNav() {
+    const currentPage = window.location.pathname.split('/').pop() || 'contact.html';
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      if (link.getAttribute('href') === currentPage) link.classList.add('active');
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initScrollAnimations();
+    initMobileMenu();
+    initScrollProgress();
+    initCustomCursor();
+    initContactForm();
+    initActiveNav();
+  });
+</script>
+</body>
+</html>

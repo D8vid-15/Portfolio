@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+  <meta name="description" content="Learn about David Ikekhuame - Software Engineering student at Chrisland University, web developer, and business systems architect.">
+  <meta name="theme-color" content="#3b82f6">
+  <title>David Ikekhuame | About Me - Software Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #3b82f6;
+      --secondary: #8b5cf6;
+      --dark: #0a0a2a;
+      --darker: #050517;
+      --light: #fafaff;
+      --gray: #64748b;
+      --gray-light: #f1f5f9;
+      --gradient: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec489a);
+      --gradient-dark: linear-gradient(135deg, #0f172a, #1e293b);
+      --shadow-sm: 0 10px 25px -5px rgba(0,0,0,0.05);
+    }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--light); color: var(--dark); line-height: 1.6; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+    .cursor, .cursor-follower { display: none; }
+    @media (min-width: 1024px) {
+      .cursor { width: 12px; height: 12px; background: var(--primary); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9999; display: block; }
+      .cursor-follower { width: 30px; height: 30px; border: 2px solid var(--primary); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9998; transition: all 0.2s ease; display: block; }
+    }
+    .progress-bar { position: fixed; top: 0; left: 0; width: 0%; height: 4px; background: var(--gradient); z-index: 10001; }
+    .navbar { position: fixed; top: 0; width: 100%; background: rgba(255,255,255,0.98); backdrop-filter: blur(20px); z-index: 1000; padding: 0.8rem 0; border-bottom: 1px solid rgba(59,130,246,0.1); transition: all 0.3s ease; }
+    .navbar.scrolled { padding: 0.5rem 0; box-shadow: var(--shadow-sm); }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 1.5rem; }
+    .nav-flex { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; }
+    .logo { font-weight: 800; font-size: 1.4rem; background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .menu-btn { display: none; background: none; border: none; font-size: 1.8rem; color: var(--dark); cursor: pointer; padding: 0.5rem; z-index: 1001; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; transition: all 0.3s ease; }
+    .nav-links a { text-decoration: none; font-weight: 600; color: var(--dark); transition: 0.3s; font-size: 0.95rem; position: relative; padding: 0.5rem 0; }
+    .nav-links a::before { content: ''; position: absolute; bottom: 0; left: 0; width: 0%; height: 2px; background: var(--gradient); transition: width 0.3s ease; }
+    .nav-links a:hover::before, .nav-links a.active::before { width: 100%; }
+    @media (max-width: 768px) {
+      .menu-btn { display: block; }
+      .nav-links { position: fixed; top: 0; right: -100%; width: 70%; max-width: 300px; height: 100vh; background: white; flex-direction: column; padding: 5rem 2rem 2rem; gap: 1.5rem; box-shadow: -5px 0 30px rgba(0,0,0,0.1); transition: right 0.3s ease; z-index: 1000; }
+      .nav-links.active { right: 0; }
+      .nav-links a { font-size: 1.1rem; padding: 0.8rem 0; display: block; }
+      .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); opacity: 0; visibility: hidden; transition: all 0.3s; z-index: 999; }
+      .overlay.active { opacity: 1; visibility: visible; }
+    }
+    .btn { display: inline-block; padding: 0.8rem 1.8rem; border-radius: 50px; text-decoration: none; font-weight: 600; transition: all 0.3s; border: none; cursor: pointer; font-size: 0.9rem; text-align: center; background: var(--gradient); color: white; }
+    .btn:active { transform: scale(0.98); }
+    .page-header { background: var(--gradient-dark); color: white; padding: 6rem 0 3rem; text-align: center; }
+    .page-header h1 { font-size: 2rem; margin-bottom: 0.8rem; }
+    .page-header p { font-size: 0.9rem; opacity: 0.9; }
+    section { padding: 3rem 0; }
+    .section-title { font-size: 1.8rem; font-weight: 800; margin-bottom: 2rem; position: relative; display: inline-block; }
+    .section-title:after { content: ''; position: absolute; bottom: -8px; left: 0; width: 50px; height: 3px; background: var(--gradient); border-radius: 4px; }
+    .about-grid { display: flex; flex-direction: column; gap: 2rem; }
+    @media (min-width: 768px) { .about-grid { flex-direction: row; } .about-grid > div { flex: 1; } }
+    .about-text p { color: var(--gray); margin-bottom: 1rem; font-size: 0.9rem; }
+    .about-highlight { background: linear-gradient(135deg, rgba(59,130,246,0.1), rgba(139,92,246,0.1)); padding: 1.2rem; border-radius: 1rem; margin: 1rem 0; border-left: 3px solid var(--primary); }
+    .info-card { background: white; border-radius: 1rem; padding: 1.3rem; box-shadow: var(--shadow-sm); }
+    .info-item { display: flex; align-items: center; gap: 1rem; padding: 0.8rem 0; border-bottom: 1px solid var(--gray-light); }
+    .info-item:last-child { border-bottom: none; }
+    .info-icon { width: 40px; height: 40px; background: var(--gray-light); border-radius: 0.8rem; display: flex; align-items: center; justify-content: center; color: var(--primary); }
+    .timeline-grid { display: flex; flex-direction: column; gap: 2rem; }
+    @media (min-width: 768px) { .timeline-grid { flex-direction: row; } .timeline-grid > div { flex: 1; } }
+    .timeline { position: relative; padding-left: 1.5rem; }
+    .timeline-item { position: relative; padding-bottom: 1.5rem; padding-left: 1rem; border-left: 2px solid var(--gray-light); }
+    .timeline-dot { position: absolute; left: -0.5rem; top: 0; width: 0.8rem; height: 0.8rem; background: var(--primary); border-radius: 50%; }
+    .timeline-date { font-size: 0.7rem; color: var(--primary); font-weight: 600; margin-bottom: 0.3rem; }
+    .timeline-title { font-size: 1rem; font-weight: 600; margin-bottom: 0.2rem; }
+    .timeline-desc { color: var(--gray); font-size: 0.8rem; }
+    .skills-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    @media (min-width: 640px) { .skills-grid { grid-template-columns: repeat(2, 1fr); } }
+    .skill-category { background: white; border-radius: 1rem; padding: 1.3rem; box-shadow: var(--shadow-sm); }
+    .skill-category h3 { margin-bottom: 0.8rem; font-size: 1.1rem; }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .skill-badge { background: var(--gray-light); padding: 0.3rem 1rem; border-radius: 50px; font-size: 0.7rem; font-weight: 500; }
+    .values-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    @media (min-width: 640px) { .values-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .values-grid { grid-template-columns: repeat(4, 1fr); } }
+    .value-card { text-align: center; padding: 1.3rem; background: white; border-radius: 1rem; box-shadow: var(--shadow-sm); }
+    .value-icon { width: 50px; height: 50px; background: var(--gradient); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; }
+    .value-icon i { font-size: 1.5rem; color: white; }
+    footer { background: var(--darker); color: white; padding: 2rem 0; text-align: center; }
+    footer p { font-size: 0.75rem; }
+    @media (min-width: 768px) {
+      .container { padding: 0 2rem; }
+      .page-header h1 { font-size: 3rem; }
+      .section-title { font-size: 2.2rem; }
+      .about-text p { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="progress-bar"></div>
+<div class="cursor"></div>
+<div class="cursor-follower"></div>
+
+<nav class="navbar">
+  <div class="container nav-flex">
+    <div class="logo">David Ikekhuame</div>
+    <button class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="work.html">Work</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+<div class="overlay" id="overlay"></div>
+
+<main>
+  <div class="page-header"><div class="container"><h1>About Me</h1><p>Software Engineering Student | Web Developer | Business Systems Architect</p></div></div>
+
+  <section><div class="container"><div class="about-grid"><div class="about-text"><h2 class="section-title">My Journey</h2><p>Hello! I'm <strong>David Ikekhuame</strong>, a passionate Software Engineering student at <strong>Chrisland University</strong>. My journey into technology began with curiosity about how websites work, evolving into building digital solutions that solve real-world problems.</p><p>I manage multiple business websites including <strong>Zico Group</strong>, <strong>Zafike Royal Hotel</strong>, and <strong>Enabritech</strong>. These experiences give me invaluable insights into how technology drives business growth.</p><div class="about-highlight"><i class="fas fa-quote-left" style="color: var(--primary);"></i><p style="margin-top: 0.5rem;">"My mission is to build secure, efficient systems that help businesses streamline operations and scale effectively."</p></div><p>I'm currently developing a <strong>Secured Business Integration System</strong>—connecting sales workflows with production management. When not coding, I explore new technologies and mentor aspiring developers.</p></div><div><div class="info-card"><h3 style="margin-bottom: 1rem;">Quick Information</h3><div class="info-item"><div class="info-icon"><i class="fas fa-user-graduate"></i></div><div><strong>Full Name</strong><br>David Ikekhuame</div></div><div class="info-item"><div class="info-icon"><i class="fas fa-university"></i></div><div><strong>Education</strong><br>B.Sc Software Engineering, Chrisland University, Abeokuta, Ogun State (2023-2027)</div></div><div class="info-item"><div class="info-icon"><i class="fas fa-map-marker-alt"></i></div><div><strong>Location</strong><br>Lagos State, Nigeria</div></div><div class="info-item"><div class="info-icon"><i class="fas fa-briefcase"></i></div><div><strong>Experience</strong><br>4+ Years in Web Development</div></div></div></div></div></div></section>
+
+  <section style="background: var(--gray-light);"><div class="container"><h2 class="section-title">Education & Experience</h2><div class="timeline-grid"><div><h3><i class="fas fa-graduation-cap" style="color: var(--primary);"></i> Education</h3><div class="timeline"><div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-date">2022 - Present</div><div class="timeline-title">B.Sc Software Engineering</div><div class="timeline-desc">Chrisland University • 3rd Year</div></div><div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-date">2021 - 2022</div><div class="timeline-title">Web Development Certification</div><div class="timeline-desc">Full-stack Web Development</div></div></div></div><div><h3><i class="fas fa-briefcase" style="color: var(--primary);"></i> Experience</h3><div class="timeline"><div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-date">2023 - Present</div><div class="timeline-title">Web Developer & Systems Architect</div><div class="timeline-desc">Managing 3+ business websites</div></div><div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-date">2024 - Present</div><div class="timeline-title">Business Systems Developer</div><div class="timeline-desc">Developing Business Integration System</div></div></div></div></div></div></section>
+
+  <section><div class="container"><h2 class="section-title">Technical Skills</h2><div class="skills-grid"><div class="skill-category"><h3>Frontend</h3><div class="skill-list"><span class="skill-badge">HTML5</span><span class="skill-badge">CSS3</span><span class="skill-badge">JavaScript</span><span class="skill-badge">React</span><span class="skill-badge">Bootstrap</span></div></div><div class="skill-category"><h3>Backend</h3><div class="skill-list"><span class="skill-badge">PHP</span><span class="skill-badge">MySQL</span><span class="skill-badge">Laravel</span><span class="skill-badge">Python</span><span class="skill-badge">Node.js</span></div></div><div class="skill-category"><h3>Tools</h3><div class="skill-list"><span class="skill-badge">Git/GitHub</span><span class="skill-badge">WordPress</span><span class="skill-badge">cPanel</span><span class="skill-badge">Figma</span></div></div><div class="skill-category"><h3>Business Systems</h3><div class="skill-list"><span class="skill-badge">Analytics</span><span class="skill-badge">Workflow Automation</span><span class="skill-badge">System Security</span></div></div></div></div></section>
+
+  <section style="background: var(--gray-light);"><div class="container"><h2 class="section-title">My Core Values</h2><div class="values-grid"><div class="value-card"><div class="value-icon"><i class="fas fa-shield-alt"></i></div><h3>Security First</h3><p>Protecting business data and user privacy</p></div><div class="value-card"><div class="value-icon"><i class="fas fa-lightbulb"></i></div><h3>Innovation</h3><p>Exploring new technologies creatively</p></div><div class="value-card"><div class="value-icon"><i class="fas fa-handshake"></i></div><h3>Reliability</h3><p>Delivering consistent, quality solutions</p></div><div class="value-card"><div class="value-icon"><i class="fas fa-chart-line"></i></div><h3>Growth Mindset</h3><p>Continuous learning and improvement</p></div></div></div></section>
+
+  <section><div class="container" style="text-align: center;"><h2 style="font-size: 1.5rem; margin-bottom: 1rem;">Let's Work Together</h2><p style="color: var(--gray); margin-bottom: 1.5rem;">Interested in collaborating? I'd love to hear from you.</p><a href="contact.html" class="btn">Get In Touch <i class="fas fa-arrow-right"></i></a></div></section>
+</main>
+
+<footer><div class="container"><p>© 2025 David Ikekhuame — Software Engineering Student @ Chrisland University</p><p style="margin-top:0.5rem; font-size:0.7rem;">Managing: zicogroup.com.ng | zafikeroyalhotel.com | enabritech.com.ng</p></div></footer>
+
+<script>
+  function initScrollAnimations() {
+    const elements = document.querySelectorAll('.about-text, .info-card, .timeline-item, .skill-category, .value-card');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+    elements.forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(30px)';
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(el);
+    });
+  }
+
+  function initMobileMenu() {
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    const overlay = document.getElementById('overlay');
+    if (!menuBtn) return;
+    function toggleMenu() {
+      navLinks.classList.toggle('active');
+      overlay.classList.toggle('active');
+      document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : '';
+      const icon = menuBtn.querySelector('i');
+      icon.classList.toggle('fa-bars');
+      icon.classList.toggle('fa-times');
+    }
+    menuBtn.addEventListener('click', toggleMenu);
+    overlay.addEventListener('click', toggleMenu);
+    document.querySelectorAll('.nav-links a').forEach(l => l.addEventListener('click', () => { if (navLinks.classList.contains('active')) toggleMenu(); }));
+  }
+
+  function initScrollProgress() {
+    window.addEventListener('scroll', () => {
+      const scrolled = (document.documentElement.scrollTop / (document.documentElement.scrollHeight - document.documentElement.clientHeight)) * 100;
+      const progressBar = document.querySelector('.progress-bar');
+      if (progressBar) progressBar.style.width = scrolled + '%';
+      const navbar = document.querySelector('.navbar');
+      if (window.scrollY > 50) navbar.classList.add('scrolled');
+      else navbar.classList.remove('scrolled');
+    });
+  }
+
+  function initCustomCursor() {
+    if (window.innerWidth >= 1024) {
+      const cursor = document.querySelector('.cursor');
+      const follower = document.querySelector('.cursor-follower');
+      if (cursor && follower) {
+        document.addEventListener('mousemove', (e) => {
+          cursor.style.transform = `translate(${e.clientX - 6}px, ${e.clientY - 6}px)`;
+          follower.style.transform = `translate(${e.clientX - 15}px, ${e.clientY - 15}px)`;
+        });
+      }
+    } else {
+      if (document.querySelector('.cursor')) document.querySelector('.cursor').style.display = 'none';
+      if (document.querySelector('.cursor-follower')) document.querySelector('.cursor-follower').style.display = 'none';
+    }
+  }
+
+  function initActiveNav() {
+    const currentPage = window.location.pathname.split('/').pop() || 'about.html';
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      if (link.getAttribute('href') === currentPage) link.classList.add('active');
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initScrollAnimations();
+    initMobileMenu();
+    initScrollProgress();
+    initCustomCursor();
+    initActiveNav();
+  });
+</script>
+</body>
+</html>
